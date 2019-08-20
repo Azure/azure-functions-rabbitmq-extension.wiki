@@ -4,9 +4,6 @@ Shown here are samples that are a bit more extensive than the ones shown in the 
 
 We support several types with this output binding. Messages in RabbitMQ are usually processed as bytes, so we can bind to either byte[], string, or POCO. Some examples are shown below.
 
-### String
-See README
-
 ### Object
 ``` C#
 public static void TimerTrigger_PocoOutput(
@@ -54,7 +51,7 @@ Note that any time the queue isn't empty, the trigger will continue to fire. You
 
 ## Trigger Samples
 
-The RabbitMQ trigger binding supports a number of basic EventArgs conversions. From the trigger we currently can extract the RabbitMQ [event arguments](https://www.rabbitmq.com/releases/rabbitmq-dotnet-client/v3.2.2/rabbitmq-dotnet-client-3.2.2-client-htmldoc/html/type-RabbitMQ.Client.Events.BasicDeliverEventArgs.html), or the delivered message as a string, as a JSON object if it is delivered as a valid JSON string, or as a C# [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object). We can also extract the attributes of a RabbitMQ message using this trigger - see the README for details.
+The RabbitMQ trigger binding supports a number of basic EventArgs conversions. From the trigger we currently can extract the RabbitMQ [event arguments](https://www.rabbitmq.com/releases/rabbitmq-dotnet-client/v3.2.2/rabbitmq-dotnet-client-3.2.2-client-htmldoc/html/type-RabbitMQ.Client.Events.BasicDeliverEventArgs.html), or the delivered message as a string, as a JSON object if it is delivered as a valid JSON string, or as a C# [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object). We can also extract the attributes of a RabbitMQ message using this trigger
 
 ### RabbitMQ Event Args
 ```C#
@@ -67,9 +64,6 @@ public static void RabbitMQTrigger_BasicDeliverEventArgs(
 }
 ```
 Here, we extract the entire BasicDeliverEventArgs of the message when the trigger receives it, which is the default format of RabbitMQ messages. The function itself logs the received message body.
-
-### Message as String
-See README
 
 ### Message as JSON Object
 ```C#
