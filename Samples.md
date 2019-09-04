@@ -65,18 +65,6 @@ public static void RabbitMQTrigger_BasicDeliverEventArgs(
 ```
 Here, we extract the entire BasicDeliverEventArgs of the message when the trigger receives it, which is the default format of RabbitMQ messages. The function itself logs the received message body.
 
-### Message as JSON Object
-```C#
-public static void RabbitMQTrigger_Json(
-    [RabbitMQTrigger("localhost", "queue")] JsonValue jsonObj,
-    ILogger logger
-    )
-{
-    logger.LogInformation($"RabbitMQ queue trigger function processed message: {jsonObj}");
-}
-```
-When the trigger is fired, we get a message from the queue named "queue" connected to "localhost" in JsonValue format. This function errors on any improperly formatted Json message coming from the queue. Otherwise, the message is bound to the variable jsonObj, and we can see its contents by logging.
-
 ### Message as C# POCO
 ```C#
 public static void RabbitMQTrigger_POCO(
@@ -95,7 +83,7 @@ The developer also has to option to configure an exchange and queue for routing 
 ```C#
 public static void RabbitMQTrigger_JsonToPOCO(
     [RabbitMQTrigger(connectionStringSetting: "rabbitMQ", "new_test_queue", "dlxName")] TestClass pocObj,
-        ILogger logger)
+    ILogger logger)
 {
     logger.LogInformation($"RabbitMQ queue trigger function processed message: {pocObj}");
 }
@@ -145,3 +133,15 @@ class Send
 }
 ```
 "x-dead-letter-exchange" and "x-dead-letter-routing-key" as well as "poison-queue" are constants that we use in our extension to deal with the dead letter routing logic. Currently, more complicated routing is not supported.
+
+If needed, we can also use the trigger to read the messages inside the poison queue if we know it's not empty. The below example reads messages from the poison queue and retries them with a string format instead of POCO:
+
+```C#
+public static void RabbitMQTrigger_Process_PoisonQueue(
+     [RabbitMQTrigger(connectionStringSetting: "rabbitMQ", "new_test_queue-poison")] string res,
+     ILogger logger)
+{
+    logger.LogInformation($"RabbitMQ queue trigger function processed message: {res}");
+}
+```
+That way, with the trigger, we can not only wait on normal messages but also deal with those that are poisoned.
