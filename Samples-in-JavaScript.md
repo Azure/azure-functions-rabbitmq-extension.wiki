@@ -5,9 +5,7 @@ This sample outputs a an object message to the specified queue on a timer trigge
 ```javascript
 module.exports = async function(context) {
     context.log("Output function firing...");
-    let obj = { "name":"John", "age":30, "car":null };
-    let objString = JSON.stringify(obj);
-    context.done(null, objString);
+    context.done(null, "Hello, world!");
 }
 ```
 
@@ -38,3 +36,28 @@ module.exports = async function(context) {
 ```
 
 ## Trigger Samples
+**index.js**
+```javascript
+module.exports = async function(context, message) {
+    context.log('Node.js RabbitMQ trigger function processed work item: ', message);
+    context.done();
+}
+```
+
+**function.json**
+```javascript
+{
+    "scriptFile": "index.js",
+    "disabled": false,
+    "dataType": "string",
+    "bindings": [
+        {
+            "dataType": "string",
+            "type": "rabbitMQTrigger",
+            "connectionStringSetting": "rabbitMQConnection",
+            "queueName": "queue",
+            "name": "message"
+        }
+    ]
+}
+```
