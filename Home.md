@@ -1,1 +1,1 @@
-Welcome to the azure-functions-rabbitmq-extension wiki!
+Welcome to the Azure Functions RabbitMQ extension wiki! The RabbitMQ extension for functions includes a trigger and an output binding. To learn more about triggers and bindings in Azure Functions, click [here](https://docs.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings). To learn more about RabbitMQ, check out their [getting started page](https://www.rabbitmq.com/getstarted.html).
