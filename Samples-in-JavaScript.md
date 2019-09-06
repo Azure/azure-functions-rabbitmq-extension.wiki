@@ -1,7 +1,7 @@
 ## Output Binding Samples
 This sample outputs a an object message to the specified queue on a timer trigger (every minute).
 
-index.js
+**index.js**
 ```javascript
 module.exports = async function(context) {
     context.log("Output function firing...");
@@ -11,7 +11,7 @@ module.exports = async function(context) {
 }
 ```
 
-function.json
+**function.json**
 ```javascript
 {
     "scriptFile": "index.js",
