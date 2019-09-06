@@ -1,4 +1,4 @@
-The developer also has to option to configure an exchange and queue for routing failed messages. To do so, they just need to pass in the dead letter exchange name, like so:
+The developer has the option to configure an exchange and queue for routing failed messages. To do so, they just need to pass in the dead letter exchange name, like so:
 ```C#
 public static void RabbitMQTrigger_JsonToPOCO(
     [RabbitMQTrigger(connectionStringSetting: "rabbitMQ", "new_test_queue", "dlxName")] TestClass pocObj,
