@@ -4,6 +4,9 @@ Shown here are samples that are a bit more extensive than the ones shown in the 
 
 We support several types with this output binding. Messages in RabbitMQ are usually processed as bytes, so we can bind to either byte[], string, or POCO. Some examples are shown below.
 
+### Binding Directly to the Connection Model
+WIP
+
 ### Object
 ``` C#
 public static void TimerTrigger_PocoOutput(
