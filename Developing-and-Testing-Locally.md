@@ -14,3 +14,51 @@ Make sure you've installed [Visual Studio](https://visualstudio.microsoft.com/vs
 2. Search for the package **Microsoft.Azure.WebJobs.Extensions.RabbitMQ** and install it.
 3. Now we can start developing functions!
 
+Here, we will show a simple example of a trigger function and an output function. Within the project, create two C# files named "OutputFunction.cs" and "TriggerFunction.cs". Their contents should look like the following:
+
+**OutputFunction.cs**
+```C#
+using System;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Extensions.Logging;
+
+namespace RabbitMQTest
+{
+    public static class OutputFunction
+    {
+        [FunctionName("OutputFunction")]
+        public static void Run([TimerTrigger("0 */1 * * * *")]TimerInfo myTimer,
+            [RabbitMQ(
+            ConnectionStringSetting = "RabbitMQTest",
+            QueueName = "queue")] out string outputMessage,
+            ILogger log)
+        {
+            log.LogInformation($"C# Timer trigger function executed at: {DateTime.Now}");
+            outputMessage = "new";
+        }
+    }
+}
+```
+
+**TriggerFunction.cs**
+```C#
+using Microsoft.Azure.WebJobs;
+using Microsoft.Extensions.Logging;
+
+namespace RabbitMQTest
+{
+    public static class TriggerFunction
+    {
+       [FunctionName("TriggerFunction")]
+        public static void Run([RabbitMQTrigger(connectionStringSetting: "RabbitMQTest", "queue")] string message,
+        ILogger log)
+        {
+            log.LogInformation($"Message received from RabbitMQ trigger: {message}");
+        }
+    }
+}
+
+```
+
+For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki. 
+
