@@ -49,7 +49,7 @@ namespace RabbitMQTest
     public static class TriggerFunction
     {
        [FunctionName("TriggerFunction")]
-        public static void Run([RabbitMQTrigger(connectionStringSetting: "RabbitMQTest", "queue")] string message,
+        public static void Run([RabbitMQTrigger("queue")] string message,
         ILogger log)
         {
             log.LogInformation($"Message received from RabbitMQ trigger: {message}");
@@ -69,7 +69,7 @@ To configure a connection string locally, add it to the **local.settings.json** 
     }
 }
 ```
-**Note that the output function automatically picks up this connection string value even if it isn't included in the function signature. If you were to configure a ConnectionStringSetting in the parameters of the output function, it will look for the value somewhere else, not in local.settings.json.
+**Note that the output function automatically picks up this connection string value even if it isn't included in the function signature. If you were to configure a ConnectionStringSetting in the parameters of the function, it will look for the value somewhere else, not in local.settings.json. It will then default to whatever value is in that file.
 
 Run the project from the solution. In the window that pops up, you should see logs from the functions running!
 
