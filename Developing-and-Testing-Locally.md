@@ -70,5 +70,7 @@ To configure a connection string locally, add it to the **local.settings.json** 
 }
 ```
 
+Run the project from the solution. In the window that pops up, you should see logs from the functions running!
+
 For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki. 
 
