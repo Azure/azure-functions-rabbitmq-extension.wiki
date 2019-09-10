@@ -69,6 +69,7 @@ To configure a connection string locally, add it to the **local.settings.json** 
     }
 }
 ```
+**Note that the output function automatically picks up this connection string value even if it isn't included in the function signature. If you were to configure a ConnectionStringSetting in the parameters of the output function, it will look for the value somewhere else, not in local.settings.json.
 
 Run the project from the solution. In the window that pops up, you should see logs from the functions running!
 
