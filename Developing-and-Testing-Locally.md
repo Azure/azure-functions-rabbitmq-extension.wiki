@@ -29,7 +29,6 @@ namespace RabbitMQTest
         [FunctionName("OutputFunction")]
         public static void Run([TimerTrigger("0 */1 * * * *")]TimerInfo myTimer,
             [RabbitMQ(
-            ConnectionStringSetting = "RabbitMQTest",
             QueueName = "queue")] out string outputMessage,
             ILogger log)
         {
@@ -57,7 +56,18 @@ namespace RabbitMQTest
         }
     }
 }
+```
 
+To configure a connection string locally, add it to the **local.settings.json** file. It should look like this:
+```C#
+{
+    "IsEncrypted": false,
+    "Values": {
+        "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+        "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+        "connectionStringSetting":  "amqp://guest:guest@localhost:5672" // This is the default connection string.
+    }
+}
 ```
 
 For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki. 
