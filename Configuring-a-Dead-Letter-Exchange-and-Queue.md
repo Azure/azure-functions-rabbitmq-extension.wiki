@@ -1,7 +1,7 @@
 The developer has the option to configure an exchange and queue for routing failed messages. To do so, they just need to pass in the dead letter exchange name, like so:
 ```C#
 public static void RabbitMQTrigger_JsonToPOCO(
-    [RabbitMQTrigger(connectionStringSetting: "rabbitMQ", "new_test_queue", "dlxName")] TestClass pocObj,
+    [RabbitMQTrigger("new_test_queue", ConnectionStringSetting = "rabbitMQ", DeadLetterExchangeName = "dlxName")] TestClass pocObj,
     ILogger logger)
 {
     logger.LogInformation($"RabbitMQ queue trigger function processed message: {pocObj}");
@@ -57,7 +57,7 @@ If needed, we can also use the trigger to read the messages inside the poison qu
 
 ```C#
 public static void RabbitMQTrigger_Process_PoisonQueue(
-     [RabbitMQTrigger(connectionStringSetting: "rabbitMQ", "new_test_queue-poison")] string res,
+     [RabbitMQTrigger("new_test_queue-poison", ConnectionStringSetting = "rabbitMQ")] string res,
      ILogger logger)
 {
     logger.LogInformation($"RabbitMQ queue trigger function processed message: {res}");
