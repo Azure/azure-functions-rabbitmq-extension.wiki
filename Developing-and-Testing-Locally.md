@@ -77,5 +77,5 @@ For more detailed samples, you may refer to the [Samples in C#](https://github.c
 
 ## RabbitMQ Dashboard
 
-If you would like to monitor your queues and exchanges for a certain rabbit endpoint, first enable the [RabbitMQ management plugin](https://www.rabbitmq.com/management.html). Then, point your browser to the address of format **http://{node-hostname}:15672** and log in with your user name and password.
+If you would like to monitor your queues and exchanges for a certain RabbitMQ endpoint, first enable the [RabbitMQ management plugin](https://www.rabbitmq.com/management.html). Then, point your browser to the address of format **http://{node-hostname}:15672** and log in with your user name and password.
 
