@@ -73,5 +73,9 @@ To configure a connection string locally, add it to the **local.settings.json** 
 
 Run the project from the solution. In the window that pops up, you should see logs from the functions running!
 
-For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki. 
+For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki.
+
+## RabbitMQ Dashboard
+
+If you would like to monitor your queues and exchanges for a certain rabbit endpoint, first enable the [RabbitMQ management plugin](https://www.rabbitmq.com/management.html). Then, point your browser to the address of format **http://{node-hostname}:15672** and log in with your user name and password.
 
