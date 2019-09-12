@@ -1,7 +1,7 @@
 One option to spin up a RabbitMQ endpoint is to use Azure Kubernetes Service.
 
-1. Create an [Azure Kubernetes Service Cluster]()
-1. [Install Helm]()
+1. Create an [Azure Kubernetes Service Cluster](https://docs.microsoft.com/azure/aks/tutorial-kubernetes-deploy-cluster)
+1. [Install Helm](https://docs.microsoft.com/en-us/azure/aks/kubernetes-helm)
 1. Install the RabbitMQ Helm Chart  
   ```cli
   helm install --name rabbitmq --set rabbitmq.username=user,rabbitmq.password=PASSWORD,service.type=LoadBalancer 
