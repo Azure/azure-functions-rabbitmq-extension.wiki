@@ -70,7 +70,7 @@ The RabbitMQ trigger binding supports a number of basic EventArgs conversions. F
 ### RabbitMQ Event Args
 ```C#
 public static void RabbitMQTrigger_BasicDeliverEventArgs(
-    [RabbitMQTrigger("localhost", "queue")] BasicDeliverEventArgs args,
+    [RabbitMQTrigger("queue", Hostname = "localhost")] BasicDeliverEventArgs args,
     ILogger logger
     )
 {
@@ -82,7 +82,7 @@ Here, we extract the entire BasicDeliverEventArgs of the message when the trigge
 ### Message as C# POCO
 ```C#
 public static void RabbitMQTrigger_POCO(
-    [RabbitMQTrigger("localhost", "queue")] OpenType.Poco pocObj,
+    [RabbitMQTrigger("queue", HostName = "localhost")] OpenType.Poco pocObj,
     ILogger logger
     )
 {
