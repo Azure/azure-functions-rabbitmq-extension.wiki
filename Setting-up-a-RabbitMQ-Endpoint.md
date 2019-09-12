@@ -1,1 +1,19 @@
-WIP
+One option to spin up a RabbitMQ endpoint is to use Azure Kubernetes Service.
+
+1. Create an [Azure Kubernetes Service Cluster]()
+1. [Install Helm]()
+1. Install the RabbitMQ Helm Chart  
+  ```cli
+  helm install --name rabbitmq --set rabbitmq.username=user,rabbitmq.password=PASSWORD,service.type=LoadBalancer 
+  stable/rabbitmq
+  ``` 
+  This will create a rabbitMQ in your cluster with the username `user`, the password `PASSWORD` and it will be externally available at an IP Address provided by Kubernetes.
+
+4. View the status of the deployment and wait for it to be `Running`  
+  `kubectl get pods`
+5. Copy the external IP for the RabbitMQ service  
+  `kubectl get svc rabbitmq`
+
+You can now use your IP Address and RabbitMQ instance to develop and test against the Azure Functions trigger and binding:
+
+`amqp://user:PASSWORD@yourExternalIp:5672`
