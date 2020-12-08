@@ -1,4 +1,4 @@
-**Note: The below is not applicable for RabbitMQ extension 1.0.0-beta and above. For later versions, queues and exchanges need to be configured outside the context of the extension.**
+**Note: The below is not supported for RabbitMQ extension 1.0.0-beta and above. For later versions, queues and exchanges need to be configured outside the context of the extension.**
 
 
 
