@@ -1,3 +1,11 @@
+**Note: The below is not applicable for RabbitMQ extension 1.0.0-beta and above. For later versions, queues and exchanges need to be configured outside the context of the extension.**
+
+
+
+
+
+
+
 The developer has the option to configure an exchange and queue for routing failed messages. To do so, they just need to pass in the dead letter exchange name, like so:
 ```C#
 public static void RabbitMQTrigger_JsonToPOCO(
