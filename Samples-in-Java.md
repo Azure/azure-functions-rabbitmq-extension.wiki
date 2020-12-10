@@ -25,3 +25,19 @@ public void run(
 }
 ```
 
+
+The example below provides an example of how to get a POJO serialized as a string from rabbitMQ queue.
+```Java
+class SomePojo
+{
+    public int X;
+}
+
+@FunctionName("RabbitMQTriggerExample")
+public void Run(
+     @RabbitMQTrigger(connectionStringSetting = "ConnectionString", queueName = "TestQueue") SomePojo input,
+     final ExecutionContext context) {
+        context.getLogger().info("Java HTTP trigger processed a request." + input.X);
+}
+```
+
