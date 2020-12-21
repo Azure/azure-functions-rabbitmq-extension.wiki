@@ -10,7 +10,7 @@ To directly open and bind to a RabbitMQ connection, you just need to specify the
 
 ```C#
 public static void BindToClient(
-    [RabbitMQ(ConnectionStringSetting = "rabbitMQ")] IModel client,
+    [RabbitMQ(ConnectionStringSetting = "rabbitMQConnectionAppSetting")] IModel client,
     ILogger logger)
 {
     QueueDeclareOk queue = client.QueueDeclare("hello", false, false, false, null);
@@ -24,7 +24,7 @@ public static void TimerTrigger_PocoOutput(
     [TimerTrigger("00:01")] TimerInfo timer,
     [RabbitMQ(
         Hostname = "localhost",
-        QueueName = "queue")] out TestClass outputMessage)
+        QueueName = "queue")] out TestClass outputMessage, ILogger logger)
 {
     outputMessage = new TestClass(1, 1);
     logger.LogInformation($"RabbitMQ output binding message: {outputMessage}");
@@ -41,6 +41,7 @@ public class TestClass
     }
 }
 ```
+
 This sample is triggered on a timer, which binds the value of the output message every second. Here the output message is a POCO called TestClass.
 
 ```C#
@@ -53,6 +54,7 @@ public static void QueueTrigger_StringOutput(
     outputMessage = message;
 }
 ```
+
 The output binding on this sample is triggered on a nonempty queue, which can be managed on the [Azure portal](https://portal.azure.com). To run the sample:
 
 1. Create an Azure Storage account and go to the homepage for that account
@@ -65,28 +67,34 @@ Note that any time the queue isn't empty, the trigger will continue to fire. You
 
 ## Trigger Samples
 
-The RabbitMQ trigger binding supports a number of basic EventArgs conversions. From the trigger we currently can extract the RabbitMQ [event arguments](https://www.rabbitmq.com/releases/rabbitmq-dotnet-client/v3.2.2/rabbitmq-dotnet-client-3.2.2-client-htmldoc/html/type-RabbitMQ.Client.Events.BasicDeliverEventArgs.html), or the delivered message as a string, as a JSON object if it is delivered as a valid JSON string, or as a C# [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object). We can also extract the attributes of a RabbitMQ message using this trigger
+The RabbitMQ trigger binding supports a number of basic EventArgs conversions. From the trigger we currently can extract the RabbitMQ [event arguments](https://www.rabbitmq.com/releases/rabbitmq-dotnet-client/v3.2.2/rabbitmq-dotnet-client-3.2.2-client-htmldoc/html/type-RabbitMQ.Client.Events.BasicDeliverEventArgs.html), or the delivered message as a string, as a byte{}, as a JSON object if it is delivered as a valid JSON string, or as a C# [POCO](https://en.wikipedia.org/wiki/Plain_old_CLR_object). We can also extract the attributes of a RabbitMQ message using this trigger
 
 ### RabbitMQ Event Args
+
 ```C#
 public static void RabbitMQTrigger_BasicDeliverEventArgs(
-    [RabbitMQTrigger("queue", Hostname = "localhost")] BasicDeliverEventArgs args,
+    [RabbitMQTrigger("queue", HostName = "localhost")] BasicDeliverEventArgs args,
     ILogger logger
     )
 {
     logger.LogInformation($"RabbitMQ queue trigger function processed message: {Encoding.UTF8.GetString(args.Body)}");
 }
 ```
+
 Here, we extract the entire BasicDeliverEventArgs of the message when the trigger receives it, which is the default format of RabbitMQ messages. The function itself logs the received message body.
 
 ### Message as C# POCO
+
+Here the trigger message is a POCO called TestClass.
+
 ```C#
 public static void RabbitMQTrigger_POCO(
-    [RabbitMQTrigger("queue", HostName = "localhost")] OpenType.Poco pocObj,
+    [RabbitMQTrigger("queue", HostName = "localhost")] TestClass pocObj,
     ILogger logger
     )
 {
     logger.LogInformation($"RabbitMQ queue trigger function processed message: {pocObj}");
 }
 ```
+
 When the trigger is fired, we get a message from the queue named "queue" connected to "localhost" in POCO format. Like with Json objects, we will receive an error if the message isn't properly formatted as a C# object. If it is, it is then bound to the variable pocObj, which we can use for whatever we need it for.
