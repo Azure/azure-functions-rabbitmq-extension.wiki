@@ -3,36 +3,42 @@ This sample outputs a an object message to the specified queue on a timer trigge
 
 **__init__.py**
 ```python
-import logging 
+import azure.functions as func
 
-def main(myTimer):
-    logging.info("Output function firing...");
-    message = "hi"
-    return message
+def main(req: func.HttpRequest, msg: func.Out[str]) -> func.HttpResponse:
+    input_msg = req.params.get('message')
+    msg.set(input_msg)
+    return 'OK'
 ```
 
 **function.json**
-```javascript
+```json
 {
     "scriptFile": "__init__.py",
-    "dataType": "string",
     "bindings": [
         {
-            "type": "timerTrigger",
-            "schedule": "0 */1 * * * *",
-            "name": "myTimer",
-            "direction": "in"
+            "authLevel": "function",
+            "type": "httpTrigger",
+            "direction": "in",
+            "name": "req",
+            "methods": [
+                "get",
+                "post"
+            ]
         },
         {
-            "dataType": "string",
-            "type": "rabbitMQ",
+            "type": "http",
             "direction": "out",
-            "name": "$return",
-            "queueName": "queue",
-            "connectionStringSetting": "rabbitMQConnection"
+            "name": "$return"
+        },​​
+        {
+            "type": "rabbitMQ",
+            "name": "outputMessage",
+            "queueName": "outputQueue",
+            "connectionStringSetting": "rabbitMQConnectionAppSetting",
+            "direction": "out"
         }
-    ],
-    "disabled": false
+    ]
 }
 ```
 
@@ -40,25 +46,24 @@ def main(myTimer):
 **__init__.py**
 ```python
 import logging
+import azure.functions as func
 
-def main(message):
-    logging.info("Receive message from output function: %s", message)
+def main(myQueueItem) -> None:
+    logging.info('Python RabbitMQ trigger function processed a queue item: %s', myQueueItem)
 ```
 
 **function.json**
-```javascript
-{
+```json
+{​​
     "scriptFile": "__init__.py",
-    "disabled": false,
-    "dataType": "string",
     "bindings": [
-        {
-            "dataType": "string",
+        {​​
+            "name": "myQueueItem",
             "type": "rabbitMQTrigger",
-            "connectionStringSetting": "rabbitMQConnection",
+            "direction": "in",
             "queueName": "queue",
-            "name": "message"
-        }
+            "connectionStringSetting": "rabbitMQConnectionAppSetting"
+        }​​
     ]
-}
+}​​
 ```
