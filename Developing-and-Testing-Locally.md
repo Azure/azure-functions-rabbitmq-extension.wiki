@@ -75,7 +75,13 @@ Run the project from the solution. In the window that pops up, you should see lo
 
 For more detailed samples, you may refer to the [Samples in C#](https://github.com/Azure/azure-functions-rabbitmq-extension/wiki/Samples-in-C%23) section of the Wiki.
 
-## RabbitMQ Dashboard
+## Dead letter queues
 
-If you would like to monitor your queues and exchanges for a certain RabbitMQ endpoint, first enable the [RabbitMQ management plugin](https://www.rabbitmq.com/management.html). Then, point your browser to the address of format **http://{node-hostname}:15672** and log in with your user name and password.
+Dead letter queues and exchanges can't be controlled or configured from the RabbitMQ trigger. In order to use dead letter queues, pre-configure the queue used by the trigger in RabbitMQ. Please refer to the [RabbitMQ documentation](https://www.rabbitmq.com/dlx.html).
 
+## Monitoring RabbitMQ endpoint
+
+To monitor your queues and exchanges for a certain RabbitMQ endpoint:
+
+* Enable the [RabbitMQ management plugin](https://www.rabbitmq.com/management.html)
+* Browse to http://{node-hostname}:15672 and log in with your user name and password.
