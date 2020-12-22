@@ -1,13 +1,13 @@
 ## Output Binding Samples
-This sample outputs a an object message to the specified queue on a timer trigger (every minute).
+This sample outputs a an object message to the specified queue on a http trigger.
 
 **__init__.py**
 ```python
 import azure.functions as func
 
-def main(req: func.HttpRequest, msg: func.Out[str]) -> func.HttpResponse:
+def main(req: func.HttpRequest, outputMessage: func.Out[str]) -> func.HttpResponse:
     input_msg = req.params.get('message')
-    msg.set(input_msg)
+    outputMessage.set(input_msg)
     return 'OK'
 ```
 
